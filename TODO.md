@@ -1,83 +1,52 @@
-# TODO
+# TODO — browser-first prototype
 
-- [x] Implement the Rust launcher and profile model.
-- [x] Generate stage and music overlays from typed configuration.
-- [ ] Validate controllers and saves on Ubuntu and Windows.
-- [ ] Add targeted, hash-gated difficulty patches.
-- [ ] Add zero-service LAN for the original two-player mode with remote input,
-  hardware-accelerated low-latency media, discovery, reconnect, and latency
-  diagnostics.
-- [x] Add named profiles.
-- [ ] Add deterministic input replay and save snapshots.
-- [x] Add versioned per-profile i18n with complete external EN/FR catalogues,
-  safe canonical BCP 47 IDs, strict reported fallback, language CLI import/export,
-  translated wrapper generation, and LAN fingerprint binding.
-- [ ] Translate and visually validate all 241 Han-bearing static main-SWF text
-  symbols plus script-generated and external `skillList.swf` text before enabling
-  any production embedded patch; current embedded coverage is intentionally 0.
-- [ ] Add the production FFDec patch manifest only after every symbol passes base
-  hash, round-trip export, embedded-font/layout, Ruffle smoke, and gameplay gates.
-- [x] Add the reproducible local inventory/NLLB/QA/FFDec pipeline, generated EN/FR
-  work copies, synthetic tests, and fail-closed launcher activation contract.
-- [ ] Resolve the measured embedded-font/FFDec import failure (current exact
-  round trip: 1/241 for EN and FR), then review every NLLB candidate and all
-  length/layout risks before setting any activation prerequisite true.
-- [x] Add optional authentic and modern input presets.
-- [x] Deliver a fully editable keyboard/gamepad schema and CLI with per-player
-  and per-device profiles, modeled axes/deadzones/chords, conflict detection,
-  and portable import/export; defaults remain optional presets only.
-- [ ] Add a future input backend that can enforce physical-device selectors,
-  per-player routing, axes/deadzones, chords, and live remapping; pinned Ruffle
-  0.7.1 and Sunshine/Moonlight do not expose those controls.
+Status: **prototype, not installed**. The native launcher is no longer installed
+on the PC; target execution is browser-first through Ruffle WebAssembly, with
+zero native Ruffle binary and no OS-specific install step.
 
-## Completed for 0.1.0
+## Bootstrap & isolation
 
-- Implement the Rust 2024 launcher and named, platform-native profile model.
-- Generate isolated stage and music manifest overlays from typed TOML without
-  modifying the original game directory.
-- Verify pinned tools and the audited SWF payload; cache extraction by projector
-  identity and fail on unknown payload bytes.
-- Add explicit Linux and Windows Ruffle 0.7.1 location contracts.
-- Establish the LAN module boundary and diagnostic-only `lan doctor` command.
+- [x] Uninstall native `kof-wing` binary, config, and data directories via
+      trash-safe `rm`.
+- [x] Move the single 106 MiB SWF to gitignored `assets/kof-wing-ex-v1.0.swf`.
+- [x] Purge ~1.9 GB of re-downloadable/redundant `work/` and `target/` debris.
+- [x] Gitignore `assets/`, `work/`, `vendor/`, `refs/`, `target/`.
+- [x] Mirror the SWF to `gdrive:Labs/KpihX-Labs/Games/kof-wing/assets/` and
+      publish a read-only share link with bootstrap instructions in `README.md`.
+- [x] Publish public GitLab mirror and push to both GitLab and GitHub.
 
-## Remaining after the core launcher
+## Browser-first runtime (Ruffle WebAssembly)
 
-- Validate controls, saves, rendering, and complete matches on physical Ubuntu
-  and Windows systems.
-- Record and approve the projector wrapper SHA-256 in research evidence; the
-  launcher currently records it and gates preservation on the known extracted
-  SWF hash.
-- Define the exact upstream stage/fighter manifest-key schema before publishing
-  profile presets.
-- Implement LAN discovery, input transport, hardware media, reconnect,
-  local-network security, and latency diagnostics; do not advertise LAN play
-  before the physical two-PC release gate passes.
+- [ ] Add a static web shell that loads Ruffle WebAssembly and the local
+      `assets/kof-wing-ex-v1.0.swf` with no native binary dependency.
+- [ ] Support local static serving (`python3 -m http.server`) and hosted
+      deployment across Linux, Windows, macOS, and web infra (cross-infra).
+- [ ] Add high-craft presentation: responsive canvas, crisp scaling,
+      fullscreen, focus management, and accessible overlay UI.
+- [ ] Verify SWF integrity (SHA-256) before launch with a clear bootstrap error
+      when `assets/` is empty.
+- [ ] Persist browser-side save state in isolated storage; never write to the
+      user's original game directory.
 
-## LAN status update
+## 100% JSON customization (content-agnostic)
 
-- [x] Add zero-service, directed same-subnet UDP discovery.
-- [x] Add strict protocol/SWF/runtime/profile/session hash negotiation and reject
-  stale, off-subnet, public-by-default, or incompatible peers.
-- [x] Add configurable bind/interface/prefix and discovery/negotiation/metadata
-  ports without cloud, accounts, relay, port forwarding, or firewall mutation.
-- [x] Model an authoritative-host session plus honest remote-input and
-  low-latency-media endpoint metadata.
-- [x] Integrate pinned Sunshine/Moonlight remote input and media transport behind
-  explicit opt-in commands with per-profile state.
-- [ ] Validate host capture, hardware encoding, controller injection, decode,
-  presentation, jitter handling, and A/V diagnostics on supported physical PCs.
-- [ ] Implement reconnect/session resumption and complete-match failure handling.
-- [x] Require explicit Sunshine PIN pairing and mandatory encrypted LAN streams.
-- [ ] Authenticate the launcher negotiation channel before use on untrusted LANs.
-- [ ] Pass the two-physical-PC Ubuntu/Windows release gate before describing LAN
-  gameplay as available.
+- [ ] Define one strict, versioned JSON configuration schema with zero
+      hardcoded content identifiers.
+- [ ] Controls JSON: players, keyboard/gamepad bindings, deadzones, chords,
+      presets, conflict detection.
+- [ ] Stages JSON: stage manifest and overrides.
+- [ ] Music JSON: track manifest and overrides.
+- [ ] i18n JSON: UI catalogues, per-language bundles, canonical language IDs,
+      explicit fallback chain.
+- [ ] Rules JSON: runtime/game rules, display and behaviour flags.
+- [ ] Validate every domain with actionable errors; support import/export of
+      the complete configuration.
+- [ ] Keep all content payloads (SWF, stages, music, fonts) outside Git.
 
-## Embedded localization blocker update (2026-11-06)
+## Verification & release gates
 
-- [x] Resolve FFDec formatted parsing, ID `25878` spacing import, embedded-font
-  Latin/French glyph coverage, static `TEXTRECORD` UI8 capacity, and exact fresh
-  re-export: EN 241/241 and FR 241/241, with zero residual Han in inventoried IDs.
-- [ ] Human-review all 241 EN and 241 FR candidates, shorten/reflow the measured
-  clipping risks, validate all reachable screens and external/script text, then
-  approve font/layout/gameplay before the fail-closed launcher may publish either
-  generated candidate to `work/i18n/patched/`.
+- [ ] Automated smoke test of the web shell against the bootstrapped SWF.
+- [ ] Cross-browser verification (Chromium, Firefox, WebKit) and gamepad
+      input check.
+- [ ] Document offline bootstrap and read-only Gdrive mirror in `README.md`.
+- [ ] No native install path, no pinned native Ruffle binaries, no services.
