@@ -1,0 +1,332 @@
+{
+  "version": 1,
+  "id": "kof-wing-ex",
+  "title": "KOF Wing EX 1.0",
+  "aspect": [
+    660,
+    485
+  ],
+  "runtime": {
+    "script": "vendor/ruffle/ruffle.js",
+    "options": {
+      "autoplay": "on",
+      "unmuteOverlay": "hidden",
+      "letterbox": "on",
+      "allowScriptAccess": false,
+      "openUrlMode": "deny",
+      "allowNetworking": "internal",
+      "contextMenu": "off",
+      "showSwfDownload": false
+    },
+    "aliases": [
+      [
+        "sound/Kyo.MP3",
+        "sound/Kyo.mp3"
+      ]
+    ]
+  },
+  "source": {
+    "path": "assets/kof-wing-ex-v1.0.swf",
+    "sha256": "d124733aecf3998fea353266a809b4d62bff0c154a82464510c7000578388334"
+  },
+  "language": {
+    "default": "en",
+    "original": "zh",
+    "fallback": "en",
+    "entries": {
+      "en": {
+        "label": "English",
+        "ui": "en",
+        "manifest": "work/i18n/activation/en.json",
+        "patch": "work/i18n/patched/kof-wing-ex-v1.0.en.swf"
+      },
+      "fr": {
+        "label": "Français",
+        "ui": "fr",
+        "manifest": "work/i18n/activation/fr.json",
+        "patch": "work/i18n/patched/kof-wing-ex-v1.0.fr.swf"
+      },
+      "zh": {
+        "label": "Original · 中文",
+        "ui": "en"
+      }
+    },
+    "coverage": 241
+  },
+  "players": [
+    {
+      "device": 1,
+      "deadzone": 0.35,
+      "bindings": {
+        "up": {
+          "out": "KeyW",
+          "keys": "KeyW",
+          "pad": "a1-"
+        },
+        "left": {
+          "out": "KeyA",
+          "keys": "KeyA",
+          "pad": "a0-"
+        },
+        "down": {
+          "out": "KeyS",
+          "keys": "KeyS",
+          "pad": "a1+"
+        },
+        "right": {
+          "out": "KeyD",
+          "keys": "KeyD",
+          "pad": "a0+"
+        },
+        "punch": {
+          "out": "KeyJ",
+          "keys": "KeyJ",
+          "pad": "b0"
+        },
+        "kick": {
+          "out": "KeyK",
+          "keys": "KeyK",
+          "pad": "b1"
+        },
+        "evade": {
+          "out": "KeyL",
+          "keys": "KeyL",
+          "pad": "b2"
+        },
+        "lightPunch": {
+          "out": "KeyU",
+          "keys": "KeyU",
+          "pad": "b3"
+        },
+        "lightKick": {
+          "out": "KeyI",
+          "keys": "KeyI",
+          "pad": "b4"
+        },
+        "burst": {
+          "out": "KeyO",
+          "keys": "KeyO",
+          "pad": "b5"
+        },
+        "back": {
+          "out": "F4",
+          "keys": "F4",
+          "pad": "b9"
+        }
+      }
+    },
+    {
+      "device": 2,
+      "deadzone": 0.35,
+      "bindings": {
+        "up": {
+          "out": "ArrowUp",
+          "keys": "ArrowUp",
+          "pad": "a1-"
+        },
+        "left": {
+          "out": "ArrowLeft",
+          "keys": "ArrowLeft",
+          "pad": "a0-"
+        },
+        "down": {
+          "out": "ArrowDown",
+          "keys": "ArrowDown",
+          "pad": "a1+"
+        },
+        "right": {
+          "out": "ArrowRight",
+          "keys": "ArrowRight",
+          "pad": "a0+"
+        },
+        "punch": {
+          "out": "Numpad1",
+          "keys": "Numpad1",
+          "pad": "b0"
+        },
+        "kick": {
+          "out": "Numpad2",
+          "keys": "Numpad2",
+          "pad": "b1"
+        },
+        "evade": {
+          "out": "Numpad3",
+          "keys": "Numpad3",
+          "pad": "b2"
+        },
+        "lightPunch": {
+          "out": "Numpad4",
+          "keys": "Numpad4",
+          "pad": "b3"
+        },
+        "lightKick": {
+          "out": "Numpad5",
+          "keys": "Numpad5",
+          "pad": "b4"
+        },
+        "burst": {
+          "out": "Numpad6",
+          "keys": "Numpad6",
+          "pad": "b5"
+        }
+      }
+    }
+  ],
+  "touch": {
+    "directions": [
+      [
+        "",
+        null
+      ],
+      [
+        "↑",
+        "up"
+      ],
+      [
+        "",
+        null
+      ],
+      [
+        "←",
+        "left"
+      ],
+      [
+        "↓",
+        "down"
+      ],
+      [
+        "→",
+        "right"
+      ]
+    ],
+    "actions": [
+      [
+        "LP",
+        "lightPunch"
+      ],
+      [
+        "HP",
+        "punch"
+      ],
+      [
+        "↔",
+        "evade"
+      ],
+      [
+        "LK",
+        "lightKick"
+      ],
+      [
+        "HK",
+        "kick"
+      ],
+      [
+        "MAX",
+        "burst"
+      ],
+      [
+        "↩",
+        "back"
+      ]
+    ]
+  },
+  "reference": {
+    "path": "assets/data/skillList.swf",
+    "sha256": "2bdee8b24746e7e5ad802054e8993463978123904172bae23af1b34b945e81e4"
+  },
+  "moves": [
+    {
+      "label": "punch",
+      "sequence": [
+        [
+          "punch"
+        ]
+      ]
+    },
+    {
+      "label": "kick",
+      "sequence": [
+        [
+          "kick"
+        ]
+      ]
+    },
+    {
+      "label": "lightPunch",
+      "sequence": [
+        [
+          "lightPunch"
+        ]
+      ]
+    },
+    {
+      "label": "lightKick",
+      "sequence": [
+        [
+          "lightKick"
+        ]
+      ]
+    },
+    {
+      "label": "evade",
+      "sequence": [
+        [
+          "evade"
+        ]
+      ]
+    },
+    {
+      "label": "burst",
+      "sequence": [
+        [
+          "burst"
+        ]
+      ]
+    },
+    {
+      "label": "specialForward",
+      "sequence": [
+        [
+          "down"
+        ],
+        [
+          "right",
+          "punch"
+        ]
+      ]
+    },
+    {
+      "label": "specialRising",
+      "sequence": [
+        [
+          "right"
+        ],
+        [
+          "down"
+        ],
+        [
+          "right",
+          "punch"
+        ]
+      ]
+    },
+    {
+      "label": "specialDouble",
+      "sequence": [
+        [
+          "down"
+        ],
+        [
+          "right"
+        ],
+        [
+          "down"
+        ],
+        [
+          "right",
+          "kick"
+        ]
+      ]
+    }
+  ]
+}

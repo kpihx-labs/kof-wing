@@ -1,9 +1,12 @@
-.PHONY: build check doctor help push run test
+.PHONY: build check doctor help push run test web-runtime
 
 help:
-	@echo "Targets: help check doctor run test build push"
+	@echo "Targets: help check doctor web-runtime run test build push"
 
 check:
+	@node --test tests/browser.test.mjs
+	@node --check web/arcade.mjs
+	@node --check web/input.mjs
 	@cargo fmt --all -- --check
 	@cargo clippy --all-targets --all-features -- -D warnings
 	@cargo test --all-targets --all-features
@@ -15,8 +18,11 @@ check:
 doctor:
 	@./scripts/doctor.sh
 
+web-runtime:
+	@python3 scripts/web-runtime.py
+
 run:
-	@cargo run -- play
+	@python3 -m http.server 8000 --bind 127.0.0.1
 
 test:
 	@cargo test --all-targets --all-features
@@ -25,4 +31,5 @@ build:
 	@cargo build --release
 
 push:
+	git push gitlab HEAD:main
 	git push github HEAD:main

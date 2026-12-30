@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'">
+  <meta name="color-scheme" content="dark">
+  <title>Web Arcade</title>
+  <link rel="stylesheet" href="web/arcade.css">
+  <script type="module" src="web/arcade.mjs"></script>
+</head>
+<body>
+  <main class="arcade">
+    <header class="masthead">
+      <div><p class="eyebrow" data-text="cabinet">Web arcade</p><h1 id="title">Web Arcade</h1></div>
+      <label class="locale"><span data-text="language">Language</span><select id="language"></select></label>
+    </header>
+    <section class="cabinet" id="cabinet" aria-labelledby="title">
+      <div class="bezel">
+        <div class="screen" id="screen">
+          <div class="player" id="game"></div>
+          <div class="standby" id="standby">
+            <div class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            <p data-text="runtime">Ruffle · WebAssembly</p>
+            <button type="button" class="primary" id="launch" data-text="launch" disabled>Start game</button>
+          </div>
+          <div class="scanlines" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="deck">
+        <div class="readout"><span class="lamp" aria-hidden="true"></span><p id="status" role="status">…</p></div>
+        <div class="toolbar">
+          <button type="button" id="restart" data-text="restart" hidden>Restart game</button>
+          <button type="button" id="crt" aria-pressed="false">CRT</button>
+          <button type="button" id="touch-toggle" aria-pressed="false" data-text="touch">Touch</button>
+          <button type="button" id="moves-button" data-text="moves">Moves</button>
+          <button type="button" id="settings-button" data-text="controls">Controls</button>
+          <button type="button" id="fullscreen" aria-pressed="false" data-text="fullscreen">Fullscreen</button>
+        </div>
+      </div>
+      <div id="touch" class="touch" role="group" hidden></div>
+      <dialog id="settings" aria-labelledby="settings-title">
+        <form method="dialog" class="dialog-close"><button type="submit" data-text="close">Close</button></form>
+        <h2 id="settings-title" data-text="controls">Controls</h2>
+        <p data-text="controlHelp"></p>
+        <label><span data-text="player"></span> <select id="player"></select></label>
+        <label><span data-text="device"></span> <input id="device" type="number" min="1" max="16" step="1"></label>
+        <label><span data-text="deadzone"></span> <input id="deadzone" type="number" min=".05" max=".95" step=".05"></label>
+        <div id="bindings" class="bindings"></div>
+        <p id="settings-status" role="status"></p>
+        <div class="toolbar">
+          <button type="button" id="save" class="primary" data-text="save">Apply</button>
+          <button type="button" id="reset" data-text="preset">Preset</button>
+          <button type="button" id="clear" data-text="clear">Clear</button>
+          <button type="button" id="export" data-text="export">Export</button>
+          <button type="button" id="import" data-text="import">Import</button>
+          <input type="file" id="import-file" accept=".json,application/json" hidden>
+        </div>
+      </dialog>
+      <dialog id="moves" aria-labelledby="moves-title">
+        <form method="dialog" class="dialog-close"><button type="submit" data-text="close">Close</button></form>
+        <h2 id="moves-title" data-text="moves">Moves</h2>
+        <p data-text="moveHelp"></p>
+        <div id="moves-list"></div>
+        <p data-text="referenceHelp"></p>
+        <button type="button" id="reference-button" data-text="reference">Open original move list</button>
+        <p id="reference-status" role="status"></p>
+        <div id="reference-player"></div>
+      </dialog>
+    </section>
+  </main>
+</body>
+</html>
