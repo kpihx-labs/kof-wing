@@ -33,6 +33,22 @@ export function chordParts(chord, field) {
     : chord.split("+");
 }
 
+export function validateTouch(layout, template, bindings) {
+  const groups = Object.entries(template);
+  if (!layout || typeof layout !== "object" || Object.keys(layout).length !== groups.length) {
+    throw Error("touch");
+  }
+  return Object.fromEntries(groups.map(([group, buttons]) => {
+    const slots = layout[group];
+    if (!Array.isArray(slots) || slots.length !== buttons.length ||
+        slots.some((action, index) => action !== null &&
+          (typeof action !== "string" || buttons[index][1] === null || !Object.hasOwn(bindings, action)))) {
+      throw Error("touch");
+    }
+    return [group, [...slots]];
+  }));
+}
+
 export function validatePlayers(players, template, message) {
   if (!Array.isArray(players) || players.length !== template.length) throw Error(message("player"));
   const used = new Set();

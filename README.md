@@ -52,7 +52,7 @@ disposer de WebAssembly et d’un contexte sécurisé (HTTPS ou boucle locale).
   **Vider les entrées** désactive les entrées clavier et manette du joueur
   choisi tout en gardant ses sorties tactiles. **Importer un JSON** prépare
   une configuration de commandes que vous pouvez examiner avant de
-  l’appliquer. Le fichier exporté contient seulement les réglages.
+  l’appliquer. La section tactile permet de réaffecter ou désactiver chaque bouton et suit le même import/export JSON.
 - **Tactile** affiche le pavé du joueur 1 et permet de tenir une direction
   et une attaque simultanément. **CRT** et **Plein écran** s’appliquent à
   l’arcade, avec les commandes et les dialogues à portée de main.

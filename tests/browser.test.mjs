@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { approved, chordParts, isPath, validateConfig, validatePlayers } from "../web/contracts.mjs";
+import { approved, chordParts, isPath, validateConfig, validatePlayers, validateTouch } from "../web/contracts.mjs";
 
 const base = "a".repeat(64);
 const patch = "b".repeat(64);
@@ -63,6 +63,12 @@ test("controls support axis polarity, chords and independent controller slots", 
   assert.throws(() => validatePlayers(next, players, (id) => id), /bad/);
 });
 
+test("touch presets can reassign or disable buttons without changing spacer cells", () => {
+  const layout = { deck: [["A", "hit"], ["", null]] };
+  assert.deepEqual(validateTouch({ deck: ["hit", null] }, layout, players[0].bindings), { deck: ["hit", null] });
+  assert.deepEqual(validateTouch({ deck: [null, null] }, layout, players[0].bindings), { deck: [null, null] });
+  assert.throws(() => validateTouch({ deck: ["hit", "hit"] }, layout, players[0].bindings), /touch/);
+});
 test("paths are relative and cannot escape to a host, query or personal directory", () => {
   for (const path of ["../private", "/home/local", "//other.test/x", "https://other.test/x",
     "assets/%2e%2e/example", "assets\\example", "assets/main.swf?value=1", "assets/./main.swf"]) {

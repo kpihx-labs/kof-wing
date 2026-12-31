@@ -78,3 +78,5 @@ kbd { font: .88em var(--mono); background: #282c23; padding: .15em .3em; border-
   .toolbar { row-gap: .3rem; }
   .bindings { font-size: .8rem; }
 }
+
+.touch-bindings { display: flex; flex-wrap: wrap; gap: .6rem; margin-block: .6rem; }

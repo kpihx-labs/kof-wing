@@ -1,4 +1,4 @@
-import { approved, isPath, validateConfig, validatePlayers } from "./contracts.mjs";
+import { approved, isPath, validateConfig, validatePlayers, validateTouch } from "./contracts.mjs";
 import { createInput } from "./input.mjs";
 
 const $ = (id) => document.getElementById(id);
@@ -40,6 +40,7 @@ function restore() {
   const defaults = {
     version: 1, language: config.language.default, crt: false,
     touch: matchMedia("(pointer: coarse)").matches, players: config.players,
+    touchLayout: defaultTouch(),
   };
   try {
     const saved = JSON.parse(localStorage.getItem(`web-arcade:${config.id}:v1`));
@@ -50,6 +51,7 @@ function restore() {
       crt: saved.crt === true,
       touch: typeof saved.touch === "boolean" ? saved.touch : defaults.touch,
       players: validatePlayers(saved.players, config.players, (id) => id),
+      touchLayout: checkedTouch(saved.touchLayout ?? defaults.touchLayout),
     };
   } catch { return defaults; }
 }
@@ -192,20 +194,49 @@ function make(tag, label) {
   return element;
 }
 
+function defaultTouch() {
+  return Object.fromEntries(Object.entries(config.touch).map(([group, buttons]) =>
+    [group, buttons.map(([, action]) => action)]));
+}
+
+function checkedTouch(layout) {
+  return validateTouch(layout, config.touch, config.players[0].bindings);
+}
+
 function buildTouch() {
-  for (const group of Object.values(config.touch)) {
+  $("touch").replaceChildren();
+  for (const [group, buttons] of Object.entries(config.touch)) {
     const controls = make("div");
     controls.className = "touch-group";
-    for (const [label, action] of group) {
-      const element = make(action ? "button" : "span", label);
+    buttons.forEach(([label, original], index) => {
+      const action = preferences.touchLayout[group][index];
+      const element = make(action ? "button" : "span", action !== original && action ? t(action) : label);
       if (action) {
         element.type = "button";
         element.dataset.action = action;
         input.touch(element, action);
       }
       controls.append(element);
-    }
+    });
     $("touch").append(controls);
+  }
+}
+
+function renderTouchBindings() {
+  const container = $("touch-bindings");
+  container.replaceChildren();
+  for (const [group, buttons] of Object.entries(config.touch)) {
+    buttons.forEach(([caption, original], index) => {
+      if (!original) return;
+      const label = make("label", caption);
+      const select = make("select");
+      select.append(new Option(t("clear"), ""));
+      for (const action of Object.keys(config.players[0].bindings)) select.append(new Option(t(action), action));
+      select.value = state.stagedTouch[group][index] ?? "";
+      select.addEventListener("change", () => { state.stagedTouch[group][index] = select.value || null; });
+      label.append(" ", select);
+      container.append(label);
+    });
   }
 }
 
@@ -233,6 +264,8 @@ function renderBindings() {
 function openSettings() {
   input.release();
   state.staged = structuredClone(preferences.players);
+  state.stagedTouch = structuredClone(preferences.touchLayout);
+  renderTouchBindings();
   $("player").replaceChildren(...state.staged.map((_, index) => {
     const option = make("option", String(index + 1));
     option.value = index;
@@ -243,12 +276,18 @@ function openSettings() {
   $("settings").showModal();
 }
 
-function setPlayers(players) {
-  preferences.players = validatePlayers(players, config.players, t);
-  state.staged = structuredClone(preferences.players);
+function applyControls() {
+  const players = validatePlayers(state.staged, config.players, t);
+  const touchLayout = checkedTouch(state.stagedTouch);
   input.release();
+  Object.assign(preferences, { players, touchLayout });
+  state.staged = structuredClone(players);
+  state.stagedTouch = structuredClone(touchLayout);
+  buildTouch();
+  ui();
   save();
   renderBindings();
+  renderTouchBindings();
   $("settings-status").textContent = t("saved");
 }
 
@@ -275,7 +314,8 @@ function resetStaged(clear) {
 
 function exportControls() {
   const players = validatePlayers(state.staged, config.players, t);
-  const blob = new Blob([JSON.stringify({ version: 1, players }, null, 2)], { type: "application/json" });
+  const touchLayout = checkedTouch(state.stagedTouch);
+  const blob = new Blob([JSON.stringify({ version: 1, players, touchLayout }, null, 2)], { type: "application/json" });
   const a = make("a");
   a.href = URL.createObjectURL(blob);
   a.download = "arcade-controls.json";
@@ -289,11 +329,15 @@ async function importControls(event) {
   if (!file) return;
   try {
     if (file.size > 65536) throw Error("64 KiB");
-    const { version, players } = JSON.parse(await file.text());
+    const { version, players, touchLayout } = JSON.parse(await file.text());
     if (version !== 1) throw Error("version");
     if (!$("settings").open) return;
-    state.staged = validatePlayers(players, config.players, t);
+    const validatedPlayers = validatePlayers(players, config.players, t);
+    const validatedTouch = checkedTouch(touchLayout ?? preferences.touchLayout);
+    state.staged = validatedPlayers;
+    state.stagedTouch = validatedTouch;
     renderBindings();
+    renderTouchBindings();
   } catch (error) {
     settingsAction(() => { throw error; });
   }
@@ -347,6 +391,8 @@ async function openReference() {
 function connect() {
   $("language").addEventListener("change", (event) => {
     preferences.language = event.target.value;
+    input.release();
+    buildTouch();
     ui();
     save();
   });
@@ -377,8 +423,12 @@ function connect() {
   $("player").addEventListener("change", renderBindings);
   $("device").addEventListener("input", (event) => changeStaged(event, "device"));
   $("deadzone").addEventListener("input", (event) => changeStaged(event, "deadzone"));
-  $("save").addEventListener("click", () => settingsAction(() => setPlayers(state.staged)));
-  $("reset").addEventListener("click", () => resetStaged(false));
+  $("save").addEventListener("click", () => settingsAction(applyControls));
+  $("reset").addEventListener("click", () => {
+    resetStaged(false);
+    state.stagedTouch = defaultTouch();
+    renderTouchBindings();
+  });
   $("clear").addEventListener("click", () => resetStaged(true));
   $("export").addEventListener("click", () => settingsAction(exportControls));
   $("import").addEventListener("click", () => $("import-file").click());
