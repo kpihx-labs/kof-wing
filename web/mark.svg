@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  <style>
+    :root { --logo-ink: #050c12; --logo-accent: #1d6f96; }
+    @media (prefers-color-scheme: dark) {
+      :root { --logo-ink: #ffffff; --logo-accent: #d4a15e; }
+    }
+  </style>
+  <path stroke="var(--logo-ink)" d="M8 28 12 18l7-1 6-7 8 1 5-3 8 3 9 10v17L42 52H22L11 41Zm5-8 14 13m-2-22 13 13m0-16 12 12M11 41l14-4"/>
+  <path stroke="var(--logo-accent)" d="m39 27-9 10h10l-6 10 16-14H39Z"/>
+</svg>

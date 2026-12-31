@@ -1,3 +1,4 @@
+import {showPiDialog} from "./pi-shell.js";
 import { themeControl } from "./theme.mjs";
 import { chordParts, approved, isPath, validateConfig, validatePlayers, validateTouch } from "./contracts.mjs";
 import { createInput } from "./input.mjs";
@@ -336,7 +337,7 @@ function openSettings() {
   }));
   $("settings-status").textContent = "";
   renderBindings();
-  $("settings").showModal();
+  void showPiDialog($("settings"), "shape:fist");
 }
 
 function applyControls() {
@@ -423,7 +424,7 @@ function openMoves() {
   }
   $("moves-list").replaceChildren(list);
   $("reference-status").textContent = "";
-  $("moves").showModal();
+  void showPiDialog($("moves"), "shape:versus");
   state.game?.ruffle().suspend();
 }
 

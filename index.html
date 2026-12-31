@@ -7,15 +7,36 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'">
   <meta name="color-scheme" content="dark light">
   <title>Web Arcade</title>
+  <link rel="icon" type="image/svg+xml" href="web/mark.svg">
+  <script src="web/pi-theme.js"></script>
+  <link rel="stylesheet" href="web/tokens.css">
+  <link rel="stylesheet" href="web/primitives.css">
   <link rel="stylesheet" href="web/arcade.css">
+  <link rel="stylesheet" id="pi-transition-style" href="web/pi-shell.css">
+  <script type="module" src="web/pi-shell.js"></script>
   <script type="module" src="web/arcade.mjs"></script>
 </head>
 <body>
+  <canvas class="k-pi-canvas" aria-hidden="true" data-pi-default="shape:fist" data-pi-cycle="shape:fist,shape:versus,shape:pi"></canvas>
+  <header class="k-header">
+    <div class="masthead">
+      <a class="brand k-brand" href="./"><img class="k-logo-mark" src="web/mark.svg" alt="" width="30" height="30"><h1 id="title">Web Arcade</h1></a>
+      <div class="masthead-actions">
+        <label class="locale" data-pi-nav><span data-text="language">Language</span><select id="language"></select></label>
+        <button id="theme" type="button" class="k-icon-btn" aria-label="Switch theme"></button>
+        <button type="button" class="k-icon-btn k-menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="k-drawer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <div class="k-drawer-backdrop" data-open="false" aria-hidden="true"></div>
+  <aside class="k-drawer" id="k-drawer" data-open="false" aria-label="Menu" inert>
+    <div class="k-drawer-head">
+      <a class="k-brand" href="./" aria-label="Home"><img class="k-logo-mark" src="web/mark.svg" alt="" width="30" height="30"></a>
+      <button class="k-icon-btn k-drawer-close" type="button" aria-label="Close menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <nav class="k-drawer-nav" aria-label="Menu"><a href="#cabinet">Arcade</a></nav>
+  </aside>
   <main class="arcade">
-    <header class="masthead">
-      <a class="brand" href="./"><h1 id="title">Web Arcade</h1></a>
-      <div class="masthead-actions"><label class="locale"><span data-text="language">Language</span><select id="language"></select></label><button id="theme" class="theme-button" type="button" aria-label="Theme"></button></div>
-    </header>
     <section class="cabinet" id="cabinet" aria-labelledby="title">
       <div class="bezel">
         <div class="screen" id="screen">
@@ -34,7 +55,7 @@
           <button type="button" id="crt" aria-pressed="false">CRT</button>
           <button type="button" id="touch-toggle" aria-pressed="false" data-text="touch">Touch</button>
           <button type="button" id="moves-button" data-text="moves">Moves</button>
-          <button type="button" id="settings-button" data-text="controls">Controls</button>
+          <button type="button" id="settings-button" data-pi-nav data-text="controls">Controls</button>
           <button type="button" id="fullscreen" aria-pressed="false" data-text="fullscreen">Fullscreen</button>
         </div>
       </div>
