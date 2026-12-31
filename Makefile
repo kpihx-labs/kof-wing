@@ -1,3 +1,4 @@
+PORT ?= 8000
 .PHONY: build check doctor help push run test web-runtime
 
 help:
@@ -22,7 +23,7 @@ web-runtime:
 	@python3 scripts/web-runtime.py
 
 run:
-	@python3 -m http.server 8000 --bind 127.0.0.1
+	@exec python3 scripts/serve-web.py --port "$(PORT)"
 
 test:
 	@cargo test --all-targets --all-features

@@ -21,7 +21,7 @@ make web-runtime
 make run
 ```
 
-Ouvrez <http://127.0.0.1:8000/> et choisissez **Lancer le jeu**. Au premier
+Ouvrez l’URL affichée par `make run` et choisissez **Lancer le jeu**. Au premier
 démarrage, confirmez les écrans d’information avec le bouton **OK** du jeu,
 puis utilisez **J** pour valider avec le preset du joueur 1.
 `make web-runtime` télécharge le paquet libre épinglé, contrôle le SHA-256 de
