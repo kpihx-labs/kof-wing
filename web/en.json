@@ -1,4 +1,8 @@
 {
+  "pressKey": "Press a key",
+  "unassigned": "Unassigned",
+  "button": "Button",
+  "axis": "Axis",
   "cabinet": "Web arcade",
   "language": "Language",
   "runtime": "Ruffle · WebAssembly",
@@ -17,7 +21,7 @@
   "clear": "Clear inputs",
   "export": "Export JSON",
   "import": "Import JSON",
-  "controlHelp": "Set browser codes (KeyJ, ArrowUp), keyboard chords (ShiftLeft+KeyJ), or gamepad inputs (b0, a0-, b4+b0). Output must match the key configured in the game. Connect and press a gamepad button to enable it.",
+  "controlHelp": "Choose a key and press its replacement. Hold keys together for a chord. Backspace clears the binding. Game key must match the game’s configured input.",
   "ready": "Ready · start the audited game",
   "loading": "Verifying game files and starting Ruffle…",
   "running": "Game language: original",

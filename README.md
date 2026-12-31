@@ -17,14 +17,14 @@ d124733aecf3998fea353266a809b4d62bff0c154a82464510c7000578388334
 ```
 
 ```sh
-make web-runtime
-make run
+python3 scripts/web-runtime.py
+make web
 ```
 
-Ouvrez l’URL affichée par `make run` et choisissez **Lancer le jeu**. Au premier
+Ouvrez l’URL affichée par `make web` et choisissez **Lancer le jeu**. Au premier
 démarrage, confirmez les écrans d’information avec le bouton **OK** du jeu,
 puis utilisez **J** pour valider avec le preset du joueur 1.
-`make web-runtime` télécharge le paquet libre épinglé, contrôle le SHA-256 de
+`python3 scripts/web-runtime.py` télécharge le paquet libre épinglé, contrôle le SHA-256 de
 son archive et l’extrait dans `vendor/ruffle/`. Une fois le runtime et les
 fichiers locaux en place, le serveur de développement fonctionne hors ligne.
 

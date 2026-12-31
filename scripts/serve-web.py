@@ -25,7 +25,7 @@ class GameHandler(SimpleHTTPRequestHandler):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument("--port", type=int, default=0)
     parser.add_argument("--directory", type=Path, default=Path.cwd())
     args = parser.parse_args()
     if not 0 <= args.port <= 65535:

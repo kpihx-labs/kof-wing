@@ -1,4 +1,8 @@
 {
+  "pressKey": "Appuie sur une touche",
+  "unassigned": "Non affecté",
+  "button": "Bouton",
+  "axis": "Axe",
   "cabinet": "Arcade web",
   "language": "Langue",
   "runtime": "Ruffle · WebAssembly",
@@ -17,7 +21,7 @@
   "clear": "Vider les entrées",
   "export": "Exporter le JSON",
   "import": "Importer un JSON",
-  "controlHelp": "Saisissez des codes (KeyJ, ArrowUp), des accords clavier (ShiftLeft+KeyJ) ou des entrées manette (b0, a0-, b4+b0). La sortie doit correspondre à la touche configurée dans le jeu. Branchez une manette et appuyez sur un bouton pour l’activer.",
+  "controlHelp": "Clique sur une touche puis appuie sur sa remplaçante. Maintiens plusieurs touches pour un raccourci. Retour arrière efface la liaison. La touche du jeu doit correspondre à celle configurée dans le jeu.",
   "ready": "Prêt · lancer le jeu audité",
   "loading": "Vérification des fichiers et démarrage de Ruffle…",
   "running": "Langue du jeu : originale",

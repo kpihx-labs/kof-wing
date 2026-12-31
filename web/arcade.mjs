@@ -1,7 +1,9 @@
-import { approved, isPath, validateConfig, validatePlayers, validateTouch } from "./contracts.mjs";
+import { themeControl } from "./theme.mjs";
+import { chordParts, approved, isPath, validateConfig, validatePlayers, validateTouch } from "./contracts.mjs";
 import { createInput } from "./input.mjs";
 
 const $ = (id) => document.getElementById(id);
+const theme = themeControl($("theme"));
 const root = new URL("../", import.meta.url);
 const fields = [["out", "out"], ["keys", "key"], ["pad", "pad"]];
 const state = { game: null, reference: null, busy: false, staged: null, loadedLanguage: null };
@@ -58,6 +60,7 @@ function restore() {
 
 function ui() {
   document.documentElement.lang = config.language.entries[preferences.language].ui;
+  theme.refresh();
   for (const element of document.querySelectorAll("[data-text]")) {
     element.textContent = t(element.dataset.text);
   }
@@ -240,22 +243,82 @@ function renderTouchBindings() {
   }
 }
 
+function keyPicker(binding, field) {
+  const button = make("button");
+  button.type = "button";
+  const render = () => { button.textContent = binding[field] || t("unassigned"); };
+  render();
+  button.onclick = () => {
+    const held = new Set();
+    button.textContent = t("pressKey");
+    button.dataset.capturing = "";
+    function stop() {
+      delete button.dataset.capturing;
+      button.removeEventListener("keydown", down);
+      button.removeEventListener("keyup", up);
+      button.removeEventListener("blur", stop);
+      render();
+    }
+    function down(event) {
+      if (event.code === "Tab") return;
+      event.preventDefault();
+      event.stopPropagation();
+      if (event.code === "Escape") stop();
+      else if (event.code === "Backspace") {
+        binding[field] = "";
+        stop();
+      } else if (event.code && event.code !== "Unidentified") held.add(event.code);
+    }
+    function up(event) {
+      if (!held.has(event.code)) return;
+      event.preventDefault();
+      event.stopPropagation();
+      const value = field === "out" ? event.code : [...held].join("+");
+      const player = Number($("player").value);
+      const old = binding[field];
+      binding[field] = value;
+      try {
+        validatePlayers(state.staged, config.players, t);
+        $("settings-status").textContent = "";
+      } catch (error) {
+        binding[field] = old;
+        $("settings-status").textContent = t("invalid", {reason: error.message});
+      }
+      stop();
+    }
+    button.addEventListener("keydown", down);
+    button.addEventListener("keyup", up);
+    button.addEventListener("blur", stop, {once: true});
+  };
+  return button;
+}
+
+function padPicker(binding) {
+  const select = make("select");
+  select.append(new Option(t("unassigned"), ""));
+  for (let i = 0; i < 64; i++) select.append(new Option(`${t("button")} ${i + 1}`, `b${i}`));
+  for (let i = 0; i < 16; i++) {
+    for (const sign of ["-", "+"]) select.append(new Option(`${t("axis")} ${i + 1} ${sign}`, `a${i}${sign}`));
+  }
+  if (chordParts(binding.pad, "pad").length > 1) select.append(new Option(binding.pad, binding.pad));
+  select.value = binding.pad;
+  select.onchange = () => { binding.pad = select.value; };
+  return select;
+}
+
 function renderBindings() {
   const selected = Number($("player").value);
   const { device, deadzone, bindings } = state.staged[selected];
   $("device").value = device;
   $("deadzone").value = deadzone;
+  $("deadzone-value").value = deadzone;
   const grid = $("bindings");
   grid.replaceChildren(make("span"), ...fields.map(([, label]) => make("b", t(label))));
   for (const [action, binding] of Object.entries(bindings)) {
     grid.append(make("span", t(action)));
     for (const [field, label] of fields) {
-      const editor = make("input");
-      editor.value = binding[field];
-      editor.autocomplete = "off";
-      editor.spellcheck = false;
+      const editor = field === "pad" ? padPicker(binding) : keyPicker(binding, field);
       editor.setAttribute("aria-label", `${t(action)} · ${t(label)}`);
-      editor.addEventListener("input", () => { binding[field] = editor.value.trim(); });
       grid.append(editor);
     }
   }
@@ -297,7 +360,7 @@ function settingsAction(action) {
 }
 
 function changeStaged(event, field) {
-  state.staged[Number($("player").value)][field] = event.target.valueAsNumber;
+  state.staged[Number($("player").value)][field] = Number(event.target.value);
 }
 
 function resetStaged(clear) {
@@ -421,8 +484,12 @@ function connect() {
   });
   $("settings-button").addEventListener("click", openSettings);
   $("player").addEventListener("change", renderBindings);
-  $("device").addEventListener("input", (event) => changeStaged(event, "device"));
-  $("deadzone").addEventListener("input", (event) => changeStaged(event, "deadzone"));
+  $("device").append(...Array.from({ length: 16 }, (_, index) => new Option(index + 1, index + 1)));
+  $("device").addEventListener("change", (event) => changeStaged(event, "device"));
+  $("deadzone").addEventListener("input", (event) => {
+    changeStaged(event, "deadzone");
+    $("deadzone-value").value = event.target.value;
+  });
   $("save").addEventListener("click", () => settingsAction(applyControls));
   $("reset").addEventListener("click", () => {
     resetStaged(false);
